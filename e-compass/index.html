@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E COMPASS | Luxury Navigational Compasses & Expedition Gear</title>
+  <meta name="description" content="Discover handcrafted antique brass compasses, military-grade lensatic compasses, marine navigation dials, and precision expedition gear at E COMPASS.">
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================== -->
+  <aside class="top-bar" aria-label="Announcement Bar">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">Complimentary</span>
+        <span><i class="fa-solid fa-truck-fast text-gold"></i> Free delivery on orders over <strong>$50.00</strong></span>
+      </div>
+      <div class="top-bar-right">
+        <span class="top-bar-link"><i class="fa-solid fa-shield-halved text-gold"></i> 2-Year Warranty</span>
+        <span class="top-bar-link"><i class="fa-solid fa-headset text-gold"></i> 24/7 Expert Support</span>
+        <a href="#contact" class="top-bar-link" onclick="app.navigateTo('contact')"><i class="fa-solid fa-location-dot text-gold"></i> Track Order</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       STICKY MAIN HEADER
+       ========================================================================== -->
+  <header class="main-header" id="mainHeader">
+    <div class="container">
+      <div class="header-inner">
+        <!-- Logo -->
+        <a href="#" class="brand-logo" onclick="app.navigateTo('home')">
+          <div class="compass-logo-icon">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-title">E COMPASS</span>
+            <span class="logo-subtitle">Precision Navigation</span>
+          </div>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="header-search-wrap" id="headerSearchWrap">
+          <form class="search-form" id="searchForm" onsubmit="app.handleSearchSubmit(event)">
+            <select class="search-category-select" id="searchCategorySelect" onchange="app.handleCategorySelect(this.value)">
+              <option value="all">All Gear</option>
+              <option value="lensatic">Lensatic</option>
+              <option value="pocket">Pocket</option>
+              <option value="marine">Marine</option>
+              <option value="hiking">Hiking</option>
+              <option value="digital">Digital</option>
+              <option value="accessories">Accessories</option>
+            </select>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search brass, lensatic, marine compasses..." autocomplete="off" oninput="app.handleSearchInput(this.value)">
+            <button type="submit" class="search-submit-btn" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+
+          <!-- Autocomplete Dropdown -->
+          <div class="search-results-dropdown" id="searchResultsDropdown"></div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <button class="action-btn" id="accountBtn" onclick="app.openAccountModal()" title="My Account" aria-label="Account">
+            <i class="fa-regular fa-user"></i>
+          </button>
+          <button class="action-btn" id="wishlistBtn" onclick="app.toggleWishlistDrawer()" title="Wishlist" aria-label="Wishlist">
+            <i class="fa-regular fa-heart"></i>
+            <span class="badge-count" id="wishlistCountBadge">0</span>
+          </button>
+          <button class="action-btn" id="cartBtn" onclick="app.toggleCartDrawer()" title="Shopping Cart" aria-label="Shopping Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="badge-count" id="cartCountBadge">0</span>
+          </button>
+          <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="app.toggleMobileNav()" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Bar -->
+    <nav class="nav-menu-bar" id="navMenuBar">
+      <div class="container">
+        <ul class="nav-menu-list">
+          <li><a href="#home" class="nav-link active" onclick="app.navigateTo('home')"><i class="fa-solid fa-house-chimney"></i> Home</a></li>
+          <li><a href="#shop" class="nav-link" onclick="app.navigateTo('shop')"><i class="fa-solid fa-compass"></i> Shop All</a></li>
+          <li><a href="#compasses" class="nav-link" onclick="app.navigateTo('shop', 'lensatic')"><i class="fa-solid fa-crosshairs"></i> Compasses</a></li>
+          <li><a href="#accessories" class="nav-link" onclick="app.navigateTo('shop', 'accessories')"><i class="fa-solid fa-gem"></i> Accessories</a></li>
+          <li><a href="#about" class="nav-link" onclick="app.navigateTo('about')"><i class="fa-solid fa-landmark"></i> About Us</a></li>
+          <li><a href="#blog" class="nav-link" onclick="app.navigateTo('blog')"><i class="fa-solid fa-book-atlas"></i> Field Guides</a></li>
+          <li><a href="#contact" class="nav-link" onclick="app.navigateTo('contact')"><i class="fa-solid fa-envelope"></i> Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN APP CONTAINER (VIEWS)
+       ========================================================================== -->
+  <main id="mainAppContent">
+
+    <!-- ------------------------------------------------------------------------
+         VIEW 1: HOME PAGE VIEW
+         ------------------------------------------------------------------------ -->
+    <div id="homeView" class="view-section active">
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="section-tag">
+                <i class="fa-solid fa-star"></i> Heritage & Military Precision
+              </div>
+              <h1 class="hero-title">
+                Explore the World with <span class="text-gold-gradient">E COMPASS</span>
+              </h1>
+              <p class="hero-subtitle">
+                High quality compasses for every journey. Trusted by adventurers, professionals and explorers worldwide.
+              </p>
+              <div class="hero-btn-group">
+                <button class="btn btn-gold" onclick="app.navigateTo('shop')">
+                  <i class="fa-solid fa-bag-shopping"></i> Shop Now
+                </button>
+                <button class="btn btn-outline-gold" onclick="app.scrollToSection('categoriesSection')">
+                  <i class="fa-solid fa-compass"></i> View Collections
+                </button>
+              </div>
+
+              <!-- Hero Stats -->
+              <div class="hero-stats">
+                <div class="stat-item">
+                  <div class="stat-item-num">1872</div>
+                  <div class="stat-item-label">Nautical Heritage</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-num">0.5°</div>
+                  <div class="stat-item-label">Sighting Accuracy</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-num">4.9 / 5</div>
+                  <div class="stat-item-label">Explorer Rating</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Compass Image Showcase -->
+            <div class="hero-visual">
+              <div class="floating-badge floating-badge-1">
+                <div class="floating-badge-icon"><i class="fa-solid fa-shield"></i></div>
+                <div>
+                  <div class="floating-badge-title">Military Grade Brass</div>
+                  <div class="floating-badge-subtitle">Corrosion Resistant</div>
+                </div>
+              </div>
+
+              <div class="hero-image-wrapper">
+                <img src="assets/images/hero_compass.jpg" alt="E COMPASS Antique Solid Brass Compass on Vintage Maritime Map" class="hero-compass-img">
+              </div>
+
+              <div class="floating-badge floating-badge-2">
+                <div class="floating-badge-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <div>
+                  <div class="floating-badge-title">Luminous Dial</div>
+                  <div class="floating-badge-subtitle">Night Sight Capable</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features / Service Benefits Section -->
+      <section class="features-section" id="featuresSection">
+        <div class="container">
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">Free Shipping</h3>
+                <p class="feature-desc">Complimentary on orders over $50</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">Secure Payment</h3>
+                <p class="feature-desc">100% encrypted & verified checkout</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <i class="fa-solid fa-rotate-left"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">Easy Returns</h3>
+                <p class="feature-desc">30 days risk-free return policy</p>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <div>
+                <h3 class="feature-title">24/7 Support</h3>
+                <p class="feature-desc">Dedicated navigation specialists</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="categories-section" id="categoriesSection">
+        <div class="container">
+          <div class="section-header-center">
+            <div class="section-tag"><i class="fa-solid fa-layer-group"></i> Navigational Instruments</div>
+            <h2 class="section-heading">Featured Instrument Categories</h2>
+            <p class="section-subheading">Choose from specialized optical sighting, heirloom pocket dials, and maritime gimbaled compasses engineered for extreme conditions.</p>
+          </div>
+
+          <div class="categories-grid" id="categoriesGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="products-section" id="featuredProductsSection">
+        <div class="container">
+          <div class="section-header-center">
+            <div class="section-tag"><i class="fa-solid fa-award"></i> Master Craftsman Collection</div>
+            <h2 class="section-heading">Featured Compasses</h2>
+            <p class="section-subheading">High-precision compasses crafted for survivalists, sailors, trekkers, and distinguished collectors.</p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs-wrapper">
+            <button class="filter-tab-btn active" onclick="app.filterByTab('all', this)">All Instruments</button>
+            <button class="filter-tab-btn" onclick="app.filterByTab('lensatic', this)">Lensatic Sighting</button>
+            <button class="filter-tab-btn" onclick="app.filterByTab('pocket', this)">Pocket & Antique</button>
+            <button class="filter-tab-btn" onclick="app.filterByTab('marine', this)">Marine Navigation</button>
+            <button class="filter-tab-btn" onclick="app.filterByTab('hiking', this)">Hiking & Orienteering</button>
+            <button class="filter-tab-btn" onclick="app.filterByTab('accessories', this)">Accessories</button>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="products-grid" id="featuredProductsGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Promotional Story Banner -->
+      <section class="promo-story-banner">
+        <div class="container">
+          <div class="promo-grid">
+            <div class="promo-img-wrap">
+              <img src="assets/images/antique_brass_compass.jpg" alt="Antique Handcrafted Compass Craftsmanship">
+            </div>
+            <div class="promo-content">
+              <div class="section-tag"><i class="fa-solid fa-compass-drafting"></i> Uncompromising Precision</div>
+              <h2 class="section-heading">Engineered for the Uncharted</h2>
+              <p class="section-subheading" style="text-align: left; margin: 0 0 1.5rem 0;">
+                In an era dominated by satellites and digital screens, a mechanical magnetic compass remains the purest, most reliable instrument of survival. No dead batteries, no signal dropouts—just the fundamental laws of physics guiding your passage home.
+              </p>
+              <div class="promo-features-list">
+                <div class="promo-feature-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Liquid-Damped Agate Bearings:</strong> Zero needle friction with rapid bearing settling.</span>
+                </div>
+                <div class="promo-feature-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Glow-in-the-Dark Phosphors:</strong> Unfailing illumination during twilight & total darkness.</span>
+                </div>
+                <div class="promo-feature-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Solid Marine-Grade Brass:</strong> Naturally corrosion-proof against salt spray and humid tropics.</span>
+                </div>
+              </div>
+              <button class="btn btn-gold" onclick="app.navigateTo('shop')">
+                <i class="fa-solid fa-arrow-right"></i> Explore The Complete Collection
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Field Guides / Blog Section -->
+      <section class="blog-section" id="homeBlogSection">
+        <div class="container">
+          <div class="section-header-center">
+            <div class="section-tag"><i class="fa-solid fa-book-atlas"></i> Cartography & Fieldcraft</div>
+            <h2 class="section-heading">Expedition Field Guides</h2>
+            <p class="section-subheading">Articles and tutorials by seasoned cartographers, military navigators, and yachtsmen.</p>
+          </div>
+
+          <div class="blog-grid" id="homeBlogGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ------------------------------------------------------------------------
+         VIEW 2: SHOP / CATALOG VIEW
+         ------------------------------------------------------------------------ -->
+    <div id="shopView" class="view-section">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-nav">
+          <a href="#" onclick="app.navigateTo('home')"><i class="fa-solid fa-house"></i> Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Shop Navigational Catalog</span>
+        </div>
+
+        <div class="section-header-center" style="margin-bottom: 2rem;">
+          <h2 class="section-heading">Navigational Instruments Catalog</h2>
+          <p class="section-subheading">Filter by category, price, rating, or search queries to find your ideal navigation companion.</p>
+        </div>
+
+        <!-- Shop Controls Bar -->
+        <div class="shop-controls-bar">
+          <div class="results-count-text" id="shopResultsCount">Showing all instruments</div>
+          <div class="sort-and-view">
+            <select class="sort-select" id="shopSortSelect" onchange="app.handleSortChange(this.value)">
+              <option value="featured">Sort: Featured Instruments</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated (★ 5.0)</option>
+              <option value="reviews-desc">Most Reviewed</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div class="filter-tabs-wrapper" id="shopFilterPills">
+          <button class="filter-tab-btn active" onclick="app.setShopCategory('all', this)">All Categories</button>
+          <button class="filter-tab-btn" onclick="app.setShopCategory('lensatic', this)">Lensatic</button>
+          <button class="filter-tab-btn" onclick="app.setShopCategory('pocket', this)">Pocket</button>
+          <button class="filter-tab-btn" onclick="app.setShopCategory('marine', this)">Marine</button>
+          <button class="filter-tab-btn" onclick="app.setShopCategory('hiking', this)">Hiking</button>
+          <button class="filter-tab-btn" onclick="app.setShopCategory('digital', this)">Digital</button>
+          <button class="filter-tab-btn" onclick="app.setShopCategory('accessories', this)">Accessories</button>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="products-grid" id="shopProductsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------------
+         VIEW 3: PRODUCT DETAILS PAGE (SPA View)
+         ------------------------------------------------------------------------ -->
+    <div id="productDetailView" class="view-section">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-nav" id="detailBreadcrumb">
+          <a href="#" onclick="app.navigateTo('home')">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <a href="#" onclick="app.navigateTo('shop')">Shop</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span id="detailBreadcrumbCurrent">Antique Brass Compass</span>
+        </div>
+
+        <div class="product-detail-grid" id="productDetailMain">
+          <!-- Dynamic Content Rendered by JS -->
+        </div>
+
+        <!-- Related Products Carousel/Grid -->
+        <div style="margin-top: 5rem;">
+          <div class="section-header-center">
+            <div class="section-tag"><i class="fa-solid fa-compass"></i> Complementary Gear</div>
+            <h3 class="section-heading" style="font-size: 2rem;">You May Also Need</h3>
+          </div>
+          <div class="products-grid" id="relatedProductsGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------------
+         VIEW 4: CHECKOUT PAGE VIEW
+         ------------------------------------------------------------------------ -->
+    <div id="checkoutView" class="view-section">
+      <div class="container">
+        <div class="breadcrumb-nav">
+          <a href="#" onclick="app.navigateTo('home')">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <a href="#" onclick="app.toggleCartDrawer()">Cart</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Secure Encrypted Checkout</span>
+        </div>
+
+        <div class="checkout-view-grid">
+          <!-- Left Column: Checkout Stepper & Forms -->
+          <div class="checkout-steps-wrap">
+            <form id="checkoutForm" onsubmit="app.processCheckout(event)">
+              <!-- Step 1: Customer Contact & Shipping Address -->
+              <div class="step-header">
+                <div class="step-num">1</div>
+                <h3 class="step-title">Shipping & Contact Details</h3>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkoutFirstName">First Name *</label>
+                  <input type="text" id="checkoutFirstName" class="form-control" placeholder="Alexander" required value="Alexander">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="checkoutLastName">Last Name *</label>
+                  <input type="text" id="checkoutLastName" class="form-control" placeholder="Reed" required value="Reed">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkoutEmail">Email Address *</label>
+                  <input type="email" id="checkoutEmail" class="form-control" placeholder="alexander@ecompass.com" required value="explorer@ecompass.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="checkoutPhone">Phone Number *</label>
+                  <input type="tel" id="checkoutPhone" class="form-control" placeholder="+1 (555) 019-2834" required value="+1 (555) 438-9201">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="checkoutAddress">Street Address *</label>
+                <input type="text" id="checkoutAddress" class="form-control" placeholder="742 Evergreen Terrace, Suite 4B" required value="1872 Meridian Pier Boulevard">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkoutCity">City *</label>
+                  <input type="text" id="checkoutCity" class="form-control" placeholder="San Francisco" required value="San Francisco">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="checkoutZip">Zip / Postal Code *</label>
+                  <input type="text" id="checkoutZip" class="form-control" placeholder="94105" required value="94105">
+                </div>
+              </div>
+
+              <!-- Step 2: Shipping Method -->
+              <div class="step-header" style="margin-top: 2rem;">
+                <div class="step-num">2</div>
+                <h3 class="step-title">Select Shipping Method</h3>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+                <label style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.25rem; background: var(--navy-mid); border: 1px solid rgba(212,175,55,0.2); border-radius: var(--radius-md); cursor: pointer;">
+                  <span style="display: flex; align-items: center; gap: 0.75rem;">
+                    <input type="radio" name="shippingMethod" value="standard" checked onchange="app.updateShippingOption(0)">
+                    <span><strong>Standard Ground Shipping</strong> (3-5 Business Days)</span>
+                  </span>
+                  <span class="text-gold" id="standardShippingPriceLabel">$5.99</span>
+                </label>
+                <label style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.25rem; background: var(--navy-mid); border: 1px solid rgba(212,175,55,0.2); border-radius: var(--radius-md); cursor: pointer;">
+                  <span style="display: flex; align-items: center; gap: 0.75rem;">
+                    <input type="radio" name="shippingMethod" value="express" onchange="app.updateShippingOption(14.99)">
+                    <span><strong>Express Air Expedited</strong> (1-2 Business Days)</span>
+                  </span>
+                  <span class="text-gold">$14.99</span>
+                </label>
+              </div>
+
+              <!-- Step 3: Payment Options & Live Card Simulator -->
+              <div class="step-header">
+                <div class="step-num">3</div>
+                <h3 class="step-title">Payment Method</h3>
+              </div>
+
+              <div class="payment-options-grid">
+                <div class="payment-option-card active" onclick="app.selectPaymentMethod('card', this)">
+                  <i class="fa-solid fa-credit-card"></i>
+                  <span style="font-weight: 600; font-size: 0.85rem;">Credit Card</span>
+                </div>
+                <div class="payment-option-card" onclick="app.selectPaymentMethod('paypal', this)">
+                  <i class="fa-brands fa-paypal"></i>
+                  <span style="font-weight: 600; font-size: 0.85rem;">PayPal</span>
+                </div>
+                <div class="payment-option-card" onclick="app.selectPaymentMethod('applepay', this)">
+                  <i class="fa-brands fa-apple-pay"></i>
+                  <span style="font-weight: 600; font-size: 0.85rem;">Apple Pay</span>
+                </div>
+              </div>
+
+              <!-- Interactive Card Visual Widget -->
+              <div class="credit-card-preview" id="creditCardSimulator">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div class="card-chip"></div>
+                  <span style="font-family: var(--font-serif); font-size: 0.9rem; color: var(--gold-bright); letter-spacing: 2px;">E COMPASS BLACK</span>
+                </div>
+                <div class="card-number-display" id="simCardNumber">•••• •••• •••• 4242</div>
+                <div class="card-bottom-row">
+                  <div>
+                    <div style="font-size: 0.65rem; color: var(--slate-400);">CARD HOLDER</div>
+                    <div class="card-holder-name" id="simCardHolder">ALEXANDER REED</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.65rem; color: var(--slate-400);">EXPIRES</div>
+                    <div class="card-expiry-display" id="simCardExpiry">08/28</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="creditCardInputFields">
+                <div class="form-group">
+                  <label class="form-label" for="cardNumInput">Card Number *</label>
+                  <input type="text" id="cardNumInput" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19" value="4242 •••• •••• 4242" oninput="app.updateSimCardNumber(this.value)">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="cardExpInput">Expiration Date *</label>
+                    <input type="text" id="cardExpInput" class="form-control" placeholder="MM/YY" maxlength="5" value="08/28" oninput="app.updateSimCardExpiry(this.value)">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cardCvcInput">CVV / Security Code *</label>
+                    <input type="password" id="cardCvcInput" class="form-control" placeholder="888" maxlength="4" value="888">
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-gold" style="width: 100%; padding: 1.1rem; font-size: 1.1rem; margin-top: 1.5rem;">
+                <i class="fa-solid fa-lock"></i> Authorize & Place Order (<span id="checkoutSubmitTotal">$0.00</span>)
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <div class="checkout-summary-box">
+            <h4 class="summary-title"><i class="fa-solid fa-receipt text-gold"></i> Order Summary</h4>
+            <div id="checkoutItemsList">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Coupon Input -->
+            <div class="coupon-input-wrap" style="margin-top: 1.5rem;">
+              <input type="text" id="checkoutCouponInput" class="coupon-input" placeholder="Promo Code (e.g. NAVIGATE10)">
+              <button type="button" class="coupon-apply-btn" onclick="app.applyPromoCode(document.getElementById('checkoutCouponInput').value)">Apply</button>
+            </div>
+
+            <div class="summary-calc-list">
+              <div class="calc-row">
+                <span>Subtotal</span>
+                <span id="checkoutSubtotal">$0.00</span>
+              </div>
+              <div class="calc-row" id="checkoutDiscountRow" style="display: none;">
+                <span>Promo Discount (<span id="checkoutDiscountLabel">NAVIGATE10</span>)</span>
+                <span class="text-gold" id="checkoutDiscountAmount">-$0.00</span>
+              </div>
+              <div class="calc-row">
+                <span>Shipping</span>
+                <span id="checkoutShipping">$0.00</span>
+              </div>
+              <div class="calc-row">
+                <span>Estimated Tax (8%)</span>
+                <span id="checkoutTax">$0.00</span>
+              </div>
+              <div class="calc-row total">
+                <span>Grand Total</span>
+                <span id="checkoutGrandTotal">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------------
+         VIEW 5: ABOUT US VIEW
+         ------------------------------------------------------------------------ -->
+    <div id="aboutView" class="view-section">
+      <div class="container">
+        <div class="breadcrumb-nav">
+          <a href="#" onclick="app.navigateTo('home')">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>About E COMPASS</span>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <div class="section-tag"><i class="fa-solid fa-anchor"></i> Navigational Heritage Since 1872</div>
+            <h2 class="section-heading">Guiding Explorers Across Uncharted Horizons</h2>
+            <p class="section-subheading" style="text-align: left; margin: 0 0 1.25rem 0;">
+              Founded by master mariners and horologists, <strong>E COMPASS</strong> has dedicated over a century and a half to the noble craft of magnetic navigation.
+            </p>
+            <p style="font-size: 0.95rem; color: var(--slate-300); line-height: 1.7; margin-bottom: 1.5rem;">
+              Every instrument bearing our insignia is individually calibrated against terrestrial magnetic anomalies. From hand-turned antique brass pocket dials to liquid-filled military lensatic sights and gimbaled sea globes, our gear is built to outlast extreme environments and serve generations of adventurers.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-box">
+                <div class="pillar-icon"><i class="fa-solid fa-gem"></i></div>
+                <h4 class="pillar-title">Jeweled Agate Bearings</h4>
+                <p class="pillar-desc">Micro-machined synthetic sapphire and agate pivots ensure near-zero mechanical friction.</p>
+              </div>
+              <div class="pillar-box">
+                <div class="pillar-icon"><i class="fa-solid fa-water"></i></div>
+                <h4 class="pillar-title">Hermetic Damping</h4>
+                <p class="pillar-desc">Liquid sealed capsules remain bubble-free from freezing arctic snows to desert heat.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="position: relative;">
+            <img src="assets/images/hero_compass.jpg" alt="E COMPASS Brass Maritime Craftsmanship" style="border-radius: var(--radius-xl); border: 2px solid rgba(212,175,55,0.35); box-shadow: var(--shadow-lg);">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------------
+         VIEW 6: BLOG / FIELD GUIDES VIEW
+         ------------------------------------------------------------------------ -->
+    <div id="blogView" class="view-section">
+      <div class="container">
+        <div class="breadcrumb-nav">
+          <a href="#" onclick="app.navigateTo('home')">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Field Guides & Cartography</span>
+        </div>
+
+        <div class="section-header-center">
+          <div class="section-tag"><i class="fa-solid fa-map-location-dot"></i> Navigation Masterclasses</div>
+          <h2 class="section-heading">Expedition Field Guides & Journals</h2>
+          <p class="section-subheading">In-depth guides on topographic map reading, magnetic declination correction, and celestial orientation.</p>
+        </div>
+
+        <div class="blog-grid" id="fullBlogGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------------
+         VIEW 7: CONTACT US VIEW
+         ------------------------------------------------------------------------ -->
+    <div id="contactView" class="view-section">
+      <div class="container">
+        <div class="breadcrumb-nav">
+          <a href="#" onclick="app.navigateTo('home')">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Contact Navigational Support</span>
+        </div>
+
+        <div class="section-header-center">
+          <div class="section-tag"><i class="fa-solid fa-headset"></i> We Are Here to Assist</div>
+          <h2 class="section-heading">Connect with Our Specialists</h2>
+          <p class="section-subheading">Have questions regarding compass calibration, custom nautical engravings, or bulk expedition orders? Reach out to our dedicated master navigators.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Form -->
+          <div class="contact-form-card">
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--white); margin-bottom: 1.25rem;">
+              <i class="fa-regular fa-envelope text-gold"></i> Send Us an Inquiry
+            </h3>
+            <form id="contactForm" onsubmit="app.handleContactSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contactName">Your Name *</label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Marcus Vance" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contactEmail">Email Address *</label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="marcus@expedition.org" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" class="form-control" placeholder="Inquiry about Antique Brass Compass calibration" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactMessage">Message *</label>
+                <textarea id="contactMessage" class="form-control" placeholder="Describe your expedition requirements or product inquiry..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i> Transmit Message
+              </button>
+            </form>
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--white); margin-bottom: 1.25rem;">
+              <i class="fa-solid fa-circle-question text-gold"></i> Frequently Asked Questions
+            </h3>
+            <div class="faq-accordion" id="faqAccordion">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================================================
+       SLIDE-OUT CART DRAWER
+       ========================================================================== -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop" onclick="app.toggleCartDrawer()"></div>
+  <aside class="slide-drawer" id="cartDrawer" aria-label="Shopping Cart Drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i class="fa-solid fa-bag-shopping text-gold"></i>
+        <span>Expedition Cart (<span id="cartDrawerItemCount">0</span>)</span>
+      </div>
+      <button class="drawer-close-btn" onclick="app.toggleCartDrawer()" aria-label="Close Cart">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Tracker -->
+    <div class="free-shipping-bar-wrap">
+      <div class="shipping-progress-text" id="freeShippingStatusText">
+        <i class="fa-solid fa-truck-fast text-gold"></i> Add $50.00 to unlock Free Shipping
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="freeShippingProgressFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items Body -->
+    <div class="drawer-body" id="cartDrawerItems">
+      <!-- Dynamic Items -->
+    </div>
+
+    <!-- Cart Footer & Checkout Action -->
+    <div class="drawer-footer">
+      <!-- Promo Code Input -->
+      <div class="coupon-input-wrap">
+        <input type="text" id="cartDrawerPromoInput" class="coupon-input" placeholder="Coupon: NAVIGATE10">
+        <button type="button" class="coupon-apply-btn" onclick="app.applyPromoCode(document.getElementById('cartDrawerPromoInput').value)">Apply</button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span style="color: var(--slate-300); font-size: 0.9rem;">Estimated Subtotal:</span>
+        <span style="font-family: var(--font-serif); font-weight: 700; font-size: 1.25rem; color: var(--gold-bright);" id="cartDrawerSubtotal">$0.00</span>
+      </div>
+
+      <button class="btn btn-gold" style="width: 100%; padding: 0.95rem; font-size: 1rem;" onclick="app.proceedToCheckout()">
+        <i class="fa-solid fa-lock"></i> Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       SLIDE-OUT WISHLIST DRAWER
+       ========================================================================== -->
+  <div class="drawer-backdrop" id="wishlistDrawerBackdrop" onclick="app.toggleWishlistDrawer()"></div>
+  <aside class="slide-drawer" id="wishlistDrawer" aria-label="Wishlist Drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i class="fa-solid fa-heart text-gold"></i>
+        <span>My Wishlist (<span id="wishlistDrawerItemCount">0</span>)</span>
+      </div>
+      <button class="drawer-close-btn" onclick="app.toggleWishlistDrawer()" aria-label="Close Wishlist">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="wishlistDrawerItems">
+      <!-- Rendered by JS -->
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       QUICK VIEW MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="app.closeQuickViewModal()" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="quickViewContent" style="padding: 2rem;">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ACCOUNT / LOGIN MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="accountModal">
+    <div class="modal-card" style="max-width: 440px; padding: 2.25rem;">
+      <button class="modal-close-btn" onclick="app.closeAccountModal()" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div style="text-align: center; margin-bottom: 1.75rem;">
+        <div class="compass-logo-icon" style="margin: 0 auto 1rem auto;">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+        <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--white);">Explorer Account</h3>
+        <p style="font-size: 0.85rem; color: var(--slate-300);">Sign in to track expedited deliveries & saved instruments</p>
+      </div>
+
+      <form id="loginForm" onsubmit="app.handleLoginSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="explorer@ecompass.com" required value="explorer@ecompass.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required value="secret123">
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In to Compass Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ORDER CONFIRMATION MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="orderConfirmModal">
+    <div class="modal-card" style="max-width: 580px;">
+      <button class="modal-close-btn" onclick="app.closeOrderConfirmModal()" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="order-success-content" id="orderConfirmContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       TOAST CONTAINER
+       ========================================================================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <!-- Brand Info -->
+        <div>
+          <a href="#" class="brand-logo" onclick="app.navigateTo('home')">
+            <div class="compass-logo-icon">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <div class="logo-text-wrap">
+              <span class="logo-title">E COMPASS</span>
+              <span class="logo-subtitle">Precision Navigation</span>
+            </div>
+          </a>
+          <p class="footer-about-text">
+            E COMPASS designs and handcrafts heirloom-grade magnetic compasses and precision navigation instruments for seafaring mariners, alpine mountaineers, tactical operators, and distinguished collectors.
+          </p>
+          <div class="footer-social-links">
+            <a href="#social" class="social-icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#social" class="social-icon-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#social" class="social-icon-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#social" class="social-icon-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="#home" class="footer-link-item" onclick="app.navigateTo('home')"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+            <li><a href="#shop" class="footer-link-item" onclick="app.navigateTo('shop')"><i class="fa-solid fa-angle-right"></i> Shop Catalog</a></li>
+            <li><a href="#about" class="footer-link-item" onclick="app.navigateTo('about')"><i class="fa-solid fa-angle-right"></i> About Our Heritage</a></li>
+            <li><a href="#blog" class="footer-link-item" onclick="app.navigateTo('blog')"><i class="fa-solid fa-angle-right"></i> Field Guides & Blog</a></li>
+            <li><a href="#contact" class="footer-link-item" onclick="app.navigateTo('contact')"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div>
+          <h4 class="footer-heading">Customer Service</h4>
+          <ul class="footer-links-list">
+            <li><a href="#contact" class="footer-link-item" onclick="app.navigateTo('contact')"><i class="fa-solid fa-angle-right"></i> Track Your Order</a></li>
+            <li><a href="#contact" class="footer-link-item" onclick="app.navigateTo('contact')"><i class="fa-solid fa-angle-right"></i> 30-Day Return Policy</a></li>
+            <li><a href="#contact" class="footer-link-item" onclick="app.navigateTo('contact')"><i class="fa-solid fa-angle-right"></i> 2-Year Full Warranty</a></li>
+            <li><a href="#contact" class="footer-link-item" onclick="app.navigateTo('contact')"><i class="fa-solid fa-angle-right"></i> Instrument Calibration Guide</a></li>
+            <li><a href="#contact" class="footer-link-item" onclick="app.navigateTo('contact')"><i class="fa-solid fa-angle-right"></i> Shipping & Delivery FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div>
+          <h4 class="footer-heading">Join The Explorers Circle</h4>
+          <p style="font-size: 0.85rem; color: var(--slate-400); margin-bottom: 1rem;">
+            Subscribe to receive exclusive releases, field craft guides, and <strong>10% off</strong> your first antique compass order.
+          </p>
+          <form class="newsletter-form" onsubmit="app.handleNewsletterSubmit(event)">
+            <div class="newsletter-input-group">
+              <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Enter your email..." required>
+              <button type="submit" class="newsletter-submit">Join</button>
+            </div>
+            <span style="font-size: 0.72rem; color: var(--slate-500);"><i class="fa-solid fa-shield text-gold"></i> No spam. Unsubscribe anytime with 1-click.</span>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 E COMPASS Inc. All Rights Reserved. Crafted for precision navigation.
+        </div>
+        <div class="payment-methods-icons">
+          <i class="fa-brands fa-cc-visa" title="Visa"></i>
+          <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+          <i class="fa-brands fa-cc-amex" title="American Express"></i>
+          <i class="fa-brands fa-cc-paypal" title="PayPal"></i>
+          <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
